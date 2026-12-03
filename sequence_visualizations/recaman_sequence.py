@@ -16,10 +16,10 @@ camera_zoom_speed = 0.06
 
 pygame.init()
 screen = pygame.display.set_mode((window_width, window_height))
-pygame.display.set_caption("Recaman Sequence Visualization")
+pygame.display.set_caption("Recamán Sequence Visualization")
 clock = pygame.time.Clock()
 
-def generate_racaman_sequence(num_steps):
+def generate_recaman_sequence(num_steps):
     sequence = [0]
     visited = {0}
     for step in range(1, num_steps):
@@ -47,7 +47,7 @@ def world_to_screen_x(world_x, cam_x, zoom):
     return window_width / 2 + (world_x - cam_x) * zoom
 
 
-def draw_racaman_sequence_arc(
+def draw_recaman_sequence_arc(
     surface, p1, p2, is_top_arc, progress, cam_x, zoom, color, width=5
 ):
     if progress <= 0:
@@ -92,7 +92,7 @@ def draw_racaman_sequence_arc(
     pygame.draw.lines(surface, color, False, points, max(1, int(width)))
 
 
-sequence = generate_racaman_sequence(num_sequence_steps)
+sequence = generate_recaman_sequence(num_sequence_steps)
 current_step = 1
 arc_progress = 0.0
 max_val_seen = 1.0
@@ -110,7 +110,7 @@ while running:
     
     # update animation for the current arc
     # this arc will be drawn over time, this code handles
-    # updating it's progress
+    # updating its progress
     if current_step < len(sequence):
         speed = initial_arc_draw_speed + (current_step * arc_draw_speed_acceleration)
         arc_progress += min(speed, 0.25)
@@ -153,7 +153,7 @@ while running:
     
     # draw completed arcs 
     for i in range(1, current_step):
-        draw_racaman_sequence_arc(
+        draw_recaman_sequence_arc(
             screen,
             sequence[i -1],
             sequence[i],
@@ -167,7 +167,7 @@ while running:
     
     # draw in progress arc, slightly thicker and white so it's easy to see
     if current_step < len(sequence):
-        draw_racaman_sequence_arc(
+        draw_recaman_sequence_arc(
             screen,
             sequence[current_step -1],
             sequence[current_step],
